@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d19" />
+  <link rel="stylesheet" href="./src/style.css">
+  <title>Rubik Studio — 3D Cube Simulator</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>RUBIK<span class="brand-muted">STUDIO</span></a>
+      <div class="topbar-status"><span class="status-dot"></span> 3D SIMULATOR</div>
+    </header>
+    <main class="main-layout">
+      <section class="intro">
+        <div class="eyebrow">INTERACTIVE PUZZLE · VERSION 2.0</div>
+        <h1>Собери свой <span>кубик Рубика.</span></h1>
+        <p>Вращай внешние и средние слои, тренируйся и отслеживай результаты.</p>
+      </section>
+      <section class="dashboard">
+        <div class="workspace">
+          <div class="workspace-header"><div><div class="section-kicker">3D WORKSPACE</div><h2>Кубик 3×3×3</h2></div><div class="drag-hint">↗ Перетаскивай, чтобы вращать</div></div>
+          <div id="scene" class="scene"><div id="scene-loading" class="scene-loading">Загрузка 3D-сцены…</div></div>
+          <div class="scene-footer"><span><b>ЛКМ</b> вращение камеры</span><span><b>Колесо</b> масштаб</span><button class="text-button" id="camera-reset-button">Сбросить камеру ↗</button></div>
+        </div>
+        <aside class="sidebar">
+          <section class="stats-grid">
+            <article class="stat-card"><div class="stat-heading">◷ ВРЕМЯ</div><div class="stat-value" id="timer">00:00.00</div><div class="stat-caption">Текущая попытка</div></article>
+            <article class="stat-card"><div class="stat-heading">↻ ХОДЫ</div><div class="stat-value" id="move-counter">0</div><div class="stat-caption">Выполнено поворотов</div></article>
+            <article class="stat-card best-card"><div class="stat-heading">★ ЛУЧШЕЕ ВРЕМЯ</div><div class="stat-value" id="best-time">—</div><div class="stat-caption">Сохраняется на этом устройстве</div></article>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><div class="section-kicker">OUTER LAYERS</div><h3>Повороты граней</h3></div><span class="panel-badge">3×3</span></div>
+            <div class="move-grid">
+              <button class="move-button" data-move="U"><strong>U</strong><span>Верх</span></button><button class="move-button" data-move="D"><strong>D</strong><span>Низ</span></button><button class="move-button" data-move="L"><strong>L</strong><span>Лево</span></button>
+              <button class="move-button" data-move="R"><strong>R</strong><span>Право</span></button><button class="move-button" data-move="F"><strong>F</strong><span>Перед</span></button><button class="move-button" data-move="B"><strong>B</strong><span>Зад</span></button>
+            </div>
+            <div class="notation-note"><b>Shift</b> + буква — обратный поворот</div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><div class="section-kicker">MIDDLE LAYERS</div><h3>Средние слои</h3></div><span class="panel-badge">M · E · S</span></div>
+            <div class="move-grid">
+              <button class="move-button" data-move="M"><strong>M</strong><span>Вертикаль</span></button><button class="move-button" data-move="E"><strong>E</strong><span>Горизонталь</span></button><button class="move-button" data-move="S"><strong>S</strong><span>Перед/зад</span></button>
+            </div>
+            <div class="notation-note">M, E и S вращают центральные срезы.</div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><div class="section-kicker">QUICK ACTIONS</div><h3>Управление</h3></div></div>
+            <div class="action-stack">
+              <button class="primary-button" id="scramble-button">⤨ Перемешать кубик <span class="button-meta">20 ходов</span></button>
+              <button class="solver-button" id="solve-button">✦ Solver — собрать автоматически</button>
+              <div class="split-actions"><button class="secondary-button" id="undo-button" disabled>↶ Отменить</button><button class="secondary-button" id="redo-button" disabled>↷ Повторить</button></div>
+              <button class="secondary-button reset-button" id="reset-button">↺ Сбросить кубик</button>
+            </div>
+            <p class="panel-footnote" id="status-message" aria-live="polite">Кубик готов к работе.</p>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><div class="section-kicker">MOVE LOG</div><h3>История ходов</h3></div><span class="panel-badge" id="history-count">0</span></div>
+            <div class="history-list" id="move-history">Пока нет ходов</div>
+            <p class="history-help">Solver отменяет ходы, выполненные внутри симулятора. Он не распознаёт произвольный физический кубик по фотографии.</p>
+          </section>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>RUBIK STUDIO · BUILT WITH THREE.JS</span><span>Клавиши: R L U D F B M E S · Shift = обратный ход</span></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
