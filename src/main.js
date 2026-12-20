@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RubiksCube } from './cube/Cube.js';
+import { RubiksCube } from './cube/cube.js';
 import { CubeController } from './cube/CubeController.js';
 import { Timer } from './utils/Timer.js';
 
