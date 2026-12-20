@@ -326,3 +326,177 @@ button { font: inherit; }
   .stat-card { padding: 14px 12px; }
   .page-footer { flex-direction: column; line-height: 1.7; }
 }
+
+.move-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  min-width: 0;
+}
+
+.move-pair .move-button {
+  min-width: 0;
+  min-height: 66px;
+  padding: 5px 2px;
+}
+
+.move-pair .move-button strong {
+  font-size: 17px;
+}
+
+.move-pair .move-button span {
+  font-size: 8px;
+  text-align: center;
+}
+
+.move-pair .move-button[data-inverse="true"] {
+  background: rgba(139, 156, 255, 0.09);
+  border-color: rgba(139, 156, 255, 0.25);
+}
+
+.move-pair .move-button[data-inverse="true"]:hover {
+  background: rgba(139, 156, 255, 0.2);
+  border-color: rgba(154, 170, 255, 0.65);
+}
+
+.move-pair .move-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 480px) {
+  .move-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .move-pair {
+    gap: 5px;
+  }
+
+  .move-pair .move-button {
+    min-height: 60px;
+    padding: 5px 2px;
+  }
+
+  .move-pair .move-button strong {
+    font-size: 16px;
+  }
+
+  .move-pair .move-button span {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sidebar {
+    display: contents;
+  }
+
+  .sidebar > .panel:nth-child(2) {
+    order: 1;
+  }
+
+  .sidebar > .panel:nth-child(3) {
+    order: 2;
+  }
+
+  .workspace {
+    order: 3;
+    width: 100%;
+  }
+
+  .sidebar > .stats-grid {
+    order: 4;
+  }
+
+  .sidebar > .panel:nth-child(4) {
+    order: 5;
+  }
+
+  .sidebar > .panel:nth-child(5) {
+    order: 6;
+  }
+
+  .move-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .move-pair {
+    gap: 6px;
+  }
+
+  .move-pair .move-button {
+    min-height: 62px;
+  }
+
+  .scene {
+    width: 100%;
+    height: min(100vw, 460px);
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .app-shell {
+    padding: 0 12px;
+  }
+
+  .main-layout {
+    padding-top: 22px;
+  }
+
+  .intro {
+    margin-bottom: 20px;
+  }
+
+  .intro h1 {
+    font-size: 29px;
+  }
+
+  .intro p {
+    font-size: 11px;
+  }
+
+  .workspace {
+    padding: 12px;
+  }
+
+  .scene {
+    height: 90vw;
+    min-height: 290px;
+    max-height: 390px;
+  }
+
+  .move-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .move-pair {
+    gap: 5px;
+  }
+
+  .move-pair .move-button {
+    min-height: 58px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+}

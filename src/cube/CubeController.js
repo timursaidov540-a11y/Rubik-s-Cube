@@ -29,8 +29,7 @@ export class CubeController {
         quaternion: cubie.quaternion.clone()
       });
     });
-
-    // M turns like L; E turns like D; S turns like F.
+    
     this.faces = {
       R: { axis: 'x', layer: 1, direction: -1 },
       L: { axis: 'x', layer: -1, direction: 1 },
